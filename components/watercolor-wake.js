@@ -33,17 +33,12 @@ function start(canvas) {
   const themes = new MutationObserver(() => paint.setDark(isDark()))
   themes.observe(root, { attributeFilter: ['data-theme'] })
 
-  let resizeTimer
   let seen = [canvas.clientWidth, canvas.clientHeight]
   const resizes = new ResizeObserver(() => {
     if (canvas.clientWidth === seen[0] && canvas.clientHeight === seen[1]) return
     seen = [canvas.clientWidth, canvas.clientHeight]
-    clearTimeout(resizeTimer)
-    resizeTimer = setTimeout(() => {
-      last = null
-      paint.resize()
-      if (reduced) renderStill()
-    }, 120)
+    last = null
+    paint.resize()
   })
   resizes.observe(canvas)
 
@@ -75,7 +70,6 @@ function start(canvas) {
     controller.abort()
     themes.disconnect()
     resizes.disconnect()
-    clearTimeout(resizeTimer)
     clearTimeout(openingTimer)
     paint.destroy()
   }
