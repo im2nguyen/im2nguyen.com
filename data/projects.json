@@ -7,6 +7,7 @@
     },
     {
       "name":"Sympo Science",
+      "hidden": true,
       "url":"http://sympo.io/",
       "desc":"Instantsearch open access science article aggregator. Instantly search open access biology scientific articles across arxiv, biorxiv, and medrxiv."
     },
