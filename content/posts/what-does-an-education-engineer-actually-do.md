@@ -8,7 +8,7 @@ Over Thanksgiving, my family had questions about what I do at work. In previous
 years, they were satisfied with "software engineer" — I made websites and apps. 
 They weren’t sure what an education engineer actually does.
 
-![Do you code or teach? Yes. Comic](/img/education-engineer-comic.png)
+![Do you code or teach? Yes. Comic](/images/education-engineer-comic.png)
 
 At HashiCorp, education engineers design scenarios that emulate problems DevOps 
 engineers may run into and guide them through a solution. As part of the 
@@ -33,7 +33,7 @@ In the ["grand unifying theory of documentation"](https://documentation.divio.co
  practitioners are better able to dive into and navigate the documentation to 
  solve their unique problems.
 
-![Grand unifying theory of documentation quadrant broken down into tutorials, how-to guides, explanation and reference](/img/unified-theory-documentation.png)
+![Grand unifying theory of documentation quadrant broken down into tutorials, how-to guides, explanation and reference](/images/unified-theory-documentation.png)
 
 While all of the content lives in our education platform, [Learn](https://learn.hashicorp.com), practitioners can engage with it in different ways:
 
@@ -55,14 +55,14 @@ While all of the content lives in our education platform, [Learn](https://learn.
      Finally, the team rigorously tests and reviews all tutorials — an average 
      tutorial review cycle has 100+ suggestions)!
      
-     ![Example Learn tutorial page with command snippet](/img/learn-tutorial.png)
+     ![Example Learn tutorial page with command snippet](/images/learn-tutorial.png)
   
   2. **Interactive Labs.** For some tutorials, we create interactive labs with 
      [Instruqt](https://play.instruqt.com/hashicorp-learn) and then embed these 
      labs into our tutorials. This enables practitioners to experiment with 
      HashiCorp product features without having to install any dependencies. 
 
-     ![Example Learn tutorial page with embedded lab](/img/embedded-instruqt-learn.png)
+     ![Example Learn tutorial page with embedded lab](/images/embedded-instruqt-learn.png)
 
   3. **Workshops.** During HashiConf, HashiCorp main conferences, the education 
      team hosts hands-on workshops. In these workshops, we guide practitioners 

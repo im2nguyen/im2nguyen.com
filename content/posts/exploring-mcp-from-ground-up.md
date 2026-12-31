@@ -93,7 +93,9 @@ If you want to explore more deeply, you can:
 
 With this practical foundation established, let's examine the core architecture that makes MCPs work. 
 
-## Part I: What problems do MCPs solve?
+<a id="part-i-what-problems-do-mcps-solve"></a>
+
+## What problems do MCPs solve?
 
 Now that we understand what Model Context Protocol is, let's explore the specific limitations it addresses. When deploying LLMs in real applications, developers encounter several persistent challenges that prevent these models from reaching their full potential. These aren't just minor inconveniences but fundamental barriers to creating truly useful AI assistants. By identifying these problems clearly, we can better appreciate how MCP's standardized approach offers effective solutions.
 
@@ -117,7 +119,9 @@ These real-world applications demonstrate how MCP transforms language models fro
 
 The next section introduces open-source tools that demonstrate these concepts in practice, providing a concrete foundation for understanding how MCP works. 
 
-## Part II: How does MCP work?
+<a id="part-ii-how-does-mcp-work"></a>
+
+## How does MCP work?
 
 The Model Context Protocol creates a structured approach to connecting language models with external capabilities. This architecture provides a flexible yet consistent framework that adapts to diverse implementation needs while maintaining compatibility across different systems. By understanding the core components and how they interact, we can see how MCP achieves its remarkable flexibility without unnecessary complexity.
 
@@ -347,7 +351,7 @@ Servers provide the actual tools, resources, and prompts that enhance language m
 
 Stdio servers excel for simple, stateless tools like calculators or format converters, while SSE servers are better suited for stateful applications, multi-user systems, or remote services.
 
-Part III will explore detailed server implementation strategies for both types.
+The implementation section will explore detailed server implementation strategies for both types.
 
 ### Server capabilities: Tools, resources, and prompts
 
@@ -387,36 +391,23 @@ MCP follows a structured protocol that defines how components communicate and in
 
 The complete lifecycle follows this sequence:
 
-```
-Client                                              Server
-  |                                                   |
-  |---------------initialize request----------------->|
-  |                                                   |
-  |<--------------initialize response----------------|
-  |                                                   |
-  |---------------initialized notification---------->|
-  |                                                   |
-  |                Connection ready                   |
-  |                                                   |
-  |----------------tools/list request--------------->|
-  |                                                   |
-  |<----------------tools list response--------------|
-  |                                                   |
-  |                  Tool discovery                   |
-  |                                                   |
-  |----------------tools/call request--------------->|
-  |                                                   |
-  |<-----------------tool execution result-----------|
-  |                                                   |
-  |                 Message exchange                  |
-  |                                                   |
-  |------------------shutdown request--------------->|
-  |                                                   |
-  |<------------------shutdown ack------------------|
-  |                                                   |
-  |                  Client disconnects               |
-  |                                                   |
-```
+<figure class="sequence" aria-label="Messages between an MCP client and server over one connection">
+  <div class="sequence-ends"><span>Client</span> <span>Server</span></div>
+  <ol>
+    <li class="to-server"><span class="sr-only">Client to server: </span>initialize request</li>
+    <li class="to-client"><span class="sr-only">Server to client: </span>initialize response</li>
+    <li class="to-server"><span class="sr-only">Client to server: </span>initialized notification</li>
+    <li class="sequence-phase">Connection ready</li>
+    <li class="to-server"><span class="sr-only">Client to server: </span>tools/list request</li>
+    <li class="to-client"><span class="sr-only">Server to client: </span>tools list response</li>
+    <li class="sequence-phase">Tool discovery</li>
+    <li class="to-server"><span class="sr-only">Client to server: </span>tools/call request</li>
+    <li class="to-client"><span class="sr-only">Server to client: </span>tool execution result</li>
+    <li class="sequence-phase">Message exchange</li>
+    <li class="to-server"><span class="sr-only">Client to server: </span>close connection</li>
+    <li class="sequence-phase">Client disconnects</li>
+  </ol>
+</figure>
 
 Let's examine each phase of this lifecycle in detail.
 
@@ -534,7 +525,7 @@ async callTool(toolName: string, args: any): Promise<any> {
 
 #### Termination process (client disconnects)
 
-The connection lifecycle concludes with a graceful termination sequence. This ensures all resources are properly released and both parties acknowledge the end of the session:
+The connection lifecycle concludes when the client closes the connection. MCP doesn't define a shutdown message, so [the transport signals the end of the session](https://modelcontextprotocol.io/specification/2025-03-26/basic/lifecycle#shutdown). For stdio servers, the client closes the server's input stream and waits for the process to exit. For HTTP-based servers, it closes the HTTP connection. The client then releases its own resources:
 
 ```javascript
 // From the McpClient class - Disconnection handling
@@ -544,18 +535,14 @@ async disconnect(): Promise<void> {
   }
   
   try {
-    // Send a shutdown notification if we still have a connection
+    // Closing the client also closes its transport
     if (this.client) {
-      await this.client.shutdown();
+      await this.client.close();
     }
     
     // Clean up resources
-    if (this.transport) {
-      await this.transport.close();
-      this.transport = null;
-    }
-    
     this.client = null;
+    this.transport = null;
     this.isConnected = false;
     this.tools = [];
     
@@ -570,11 +557,13 @@ async disconnect(): Promise<void> {
 
 This complete connection lifecycle—initialization, discovery, message exchange, and termination—creates a predictable interaction pattern that both clients and servers can rely on.
 
-In Part III, we'll move from this conceptual understanding to practical implementation details for MCP servers. We'll examine the specific transport mechanisms (stdio vs SSE), security considerations, error handling strategies, and design patterns for building robust systems that effectively extend language model capabilities. 
+In the next section, we'll move from this conceptual understanding to practical implementation details for MCP servers. We'll examine the specific transport mechanisms (stdio vs SSE), security considerations, error handling strategies, and design patterns for building robust systems that effectively extend language model capabilities. 
 
-## Part III: How to implement MCP servers?
+<a id="part-iii-how-to-implement-mcp-servers"></a>
 
-Having explored the connection lifecycle and protocol flow in Part II, let's now examine how to implement these concepts in practical, production-ready code.
+## How to implement MCP servers?
+
+Having explored the connection lifecycle and protocol flow in the previous section, let's now examine how to implement these concepts in practical, production-ready code.
 
 MCP supports two primary transport mechanisms: stdio for process-based communication and SSE for HTTP-based persistent connections. The choice between these options depends on specific application requirements:
 
