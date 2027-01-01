@@ -1,6 +1,11 @@
 {
   "list": [
     {
+      "name":"A World of Our Own",
+      "url":"https://im2nguyen.com/fables/",
+      "desc":"Short collection of modern day fables about the world we've built."
+    },
+    {
       "name":"Rover",
       "url":"https://github.com/im2nguyen/rover",
       "desc":"Interactive Terraform state and configuration explorer."
