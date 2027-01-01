@@ -12,7 +12,7 @@ An essay on the dangers of prediction markets seemed a little too serious for a 
 
 In [The Maybe Market](/fables/stories/the-maybe-market/), a woman buys a Maybe that her hat will blow away. She pays three pennies for it and gets ten if it does. She spends the rest of the afternoon looking for windy places.
 
-<video controls muted playsinline preload="metadata" width="100%" aria-label="The wind lifts the woman’s hat off her head" src="/images/fable-studio/hat.mp4"></video>
+<video autoplay muted loop playsinline width="100%" aria-label="The wind lifts the woman’s hat off her head" src="/images/fable-studio/hat.mp4"></video>
 
 Eventually, people start buying Maybes on which hat the hatmaker will make next. For two pennies, the hatmaker buys a Maybe that he’ll make the hat with wings.
 
@@ -71,7 +71,7 @@ Early on in The Maybe Market, the hatmaker makes the woman a new hat every sprin
 
 We tried animating this by starting with the illustration of the woman wearing the smaller hat and ending with the one of her wearing the larger one. Here’s what one of the first attempts looked like.
 
-<video controls muted playsinline preload="metadata" width="100%" aria-label="Early watercolor transition between the two hat illustrations" src="/images/fable-studio/wet-paint.mp4"></video>
+<video autoplay muted loop playsinline width="100%" aria-label="Early watercolor transition between the two hat illustrations" src="/images/fable-studio/wet-paint.mp4"></video>
 
 Claude gradually replaced parts of the first illustration with the second, similar to how watercolor spreads on paper. This worked pretty well when we wanted to fill the wall of the hatmaker’s shop with drawings.
 
@@ -81,7 +81,7 @@ In the hat example, however, the hatmaker and the woman were standing in slightl
 
 We ended up using four different brim sizes and switching between them as you scrolled through the sentence.
 
-<video controls muted playsinline preload="metadata" width="100%" aria-label="The brim grows wider in four steps while the people stay in place" src="/images/fable-studio/growing-hat.mp4"></video>
+<video autoplay muted loop playsinline width="100%" aria-label="The brim grows wider in four steps while the people stay in place" src="/images/fable-studio/growing-hat.mp4"></video>
 
 For some of the subtler animations, like a tree swaying in the wind, Claude could get away with bending part of the illustration. In The Measure of a Story, it tried doing something similar with people by keeping their feet planted and bending their arms and legs at the joints. The clapping looked particularly odd.
 
