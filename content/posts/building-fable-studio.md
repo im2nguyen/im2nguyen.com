@@ -24,9 +24,9 @@ You don’t have to know anything about prediction markets to find it funny that
 
 Looking through my ChatGPT history, it’s surprising how much of the back and forth was over a word or two. In one of the earlier drafts, the man with the yellow cart sold Maybes in the town of Perhaps. Besides how confusing it’d be to buy a Maybe in Perhaps, why did the town need a name?
 
-At one point, we got into a discussion about the word “remainder.”
+At one point, we got into a discussion about the word "remainder".
 
-> why remainder and not “rest” i feel like some of the style youre using is adding complexity and not charm
+> why remainder and not "rest" i feel like some of the style youre using is adding complexity and not charm
 
 ChatGPT also came up with one of my favorite lines in the story. When the man first comes to town, he puts up a big purple sign.
 
@@ -35,7 +35,7 @@ ChatGPT also came up with one of my favorite lines in the story. When the man fi
 
 The next few sentences went into quite a bit of detail about what he was selling. The sign did a pretty good job of explaining that on its own, so we took them out.
 
-Since there were a few more stories to write, I was curious how much of our back and forth would be useful for the next one. Some of my feedback was along the lines of “what does this mean lol”.
+Since there were a few more stories to write, I was curious how much of our back and forth would be useful for the next one. Some of my feedback was along the lines of "what does this mean lol".
 
 > can you distill this into a writing skill? what made this story good?
 
@@ -121,7 +121,7 @@ In the story, the farmer and the grocer spend an entire day sorting apples by si
 
 When the baker comes by the grocery store, he asks if he can still pick out his own apples for his pies.
 
-I can relate to the baker. I was more than happy to let Claude pick the models, animate the illustrations and sync them with the narration. Meanwhile, here we were going back and forth over “remainder” and “rest.”
+I can relate to the baker. I was more than happy to let Claude pick the models, animate the illustrations and sync them with the narration. Meanwhile, here we were going back and forth over "remainder" and "rest".
 
 What got me started on these fables was how absurd it seemed that someone might take a hair dryer to a weather station. Somewhere along the way, the characters started getting awfully familiar.
 
