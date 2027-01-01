@@ -6,13 +6,11 @@ const nextConfig = {
   pageExtensions: ['js', 'jsx', 'md', 'mdx', 'ts', 'tsx'],
   trailingSlash: true,
   agentRules: false,
-  async rewrites() {
-    // The story library is its own Vercel project, "fables", whose files sit under /fables.
-    return [{ source: '/fables/:path*', destination: 'https://modern-fables.vercel.app/fables/:path*' }]
-  },
   async redirects() {
     // URLs published by the previous site.
     return [
+      { source: '/fables', destination: 'https://fables.im2nguyen.com/', permanent: true },
+      { source: '/fables/:path*', destination: 'https://fables.im2nguyen.com/:path*', permanent: true },
       { source: '/img/:file', destination: '/images/:file', permanent: true },
       { source: '/posts/page/1/', destination: '/posts/', permanent: true },
       ...['tags', 'categories'].flatMap(name => [
