@@ -8,7 +8,7 @@ const nextConfig = {
   agentRules: false,
   async rewrites() {
     // The story library is its own Vercel project, "fables", whose files sit under /fables.
-    return [{ source: '/fables/:path*', destination: 'https://fables-eta.vercel.app/fables/:path*' }]
+    return [{ source: '/fables/:path*', destination: 'https://modern-fables.vercel.app/fables/:path*' }]
   },
   async redirects() {
     // URLs published by the previous site.
