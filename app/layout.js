@@ -1,5 +1,6 @@
 import localFont from 'next/font/local'
 import Script from 'next/script'
+import { Analytics } from '@vercel/analytics/next'
 import { origin, title } from '../lib/posts'
 import { themeScript } from '../lib/theme'
 import { SiteFooter } from '../components/site-footer'
@@ -40,6 +41,7 @@ export default function Layout({ children }) {
           data-cf-beacon='{"token":"23ae504784a04e9d9b49cbc35c50ac05"}'
         />
       )}
+      {process.env.VERCEL_ENV === 'production' && <Analytics />}
     </body>
   </html>
 }
