@@ -34,6 +34,12 @@ export default function Layout({ children }) {
         <SiteFooter year={new Date().getFullYear()} />
       </div>
       {process.env.VERCEL_ENV === 'production' && <Script src="/js/analytics.js" />}
+      {process.env.VERCEL_ENV === 'production' && (
+        <Script
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token":"23ae504784a04e9d9b49cbc35c50ac05"}'
+        />
+      )}
     </body>
   </html>
 }
